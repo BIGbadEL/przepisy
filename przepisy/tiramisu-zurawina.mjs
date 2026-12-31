@@ -1,5 +1,6 @@
 export default {
   nazwa: 'Tiramisu żurawinowo-pomarańczowe', kategoria: 'Desery', opis: '10–12 porcji, na noc do lodówki', plik: 'desery/tiramisu_zurawina_pomarancza.md',
+  rysunek: 'zurawina',
   fakty: ['1 h 15 min pracy', '2 h studzenia sosu', 'min. 6 h w lodówce'],
   wstep: 'Bez surowych jajek i bez kawy. Dzień wcześniej zrób wszystko do lodówki na noc, w dniu podania tylko sos na wierzch i dekorację.',
   pytanie: 'Ile porcji?', warianty: ['5–6', '10–12', '15–18', '20–24'], mnoznik: [.5, 1, 1.5, 2], start: 1,

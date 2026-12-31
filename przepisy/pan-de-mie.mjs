@@ -1,5 +1,6 @@
 export default {
   nazwa: 'Pan de mie, chleb tostowy', kategoria: 'Chleb i bułki', opis: 'na zakwasie, dwa dni', plik: 'chleb/pan_de_mie.md',
+  rysunek: 'tostowy',
   fakty: ['dwa dni', 'na zakwasie', 'forma 30 × 13 × 12 cm'],
   wstep: 'Miękki chleb na tosty, z masłem i mlekiem. Z pokrywką wychodzi kwadratowy.',
   pytanie: 'Ile form?', warianty: ['1 forma', '2 formy'], baza: 'maka', start: 0,

@@ -1,10 +1,10 @@
 # Format przepisu
 
-Jeden przepis = jeden plik `przepisy/<id>.mjs` z `export default { ... }`. Nazwa pliku to `id`, małe litery ASCII i myślniki. Po zmianie: `node narzedzia/buduj.mjs`, potem `node narzedzia/sprawdz.mjs`.
+Jeden przepis = jeden plik `przepisy/<id>.mjs` z `export default { ... }`. Nazwa pliku to `id`, małe litery ASCII i myślniki. Po zmianie: `node narzedzia/buduj.mjs`, `node narzedzia/sprawdz.mjs` i `node --test`. Podgląd na komputerze: `node narzedzia/serwer.mjs`, w jednym pliku na telefon: `node narzedzia/podglad.mjs`.
 
 | Pole | Znaczenie |
 |---|---|
-| `nazwa`, `kategoria`, `opis` | tytuł, jedna z kategorii z `buduj.mjs`, krótki dopisek na liście |
+| `nazwa`, `kategoria`, `opis` | tytuł, jedna z kategorii z `przepisy.mjs`, krótki dopisek na liście |
 | `fakty`, `wstep` | 2-4 krótkie informacje pod tytułem i jedno, dwa zdania |
 | `pytanie`, `warianty`, `start` | „Ile porcji?”, nazwy wielkości i numer domyślnej (od 0) |
 | `mnoznik` albo `baza` | mnożniki wielkości **albo** składnik, z którego się je liczy (zwykle `maka`) |
@@ -13,6 +13,8 @@ Jeden przepis = jeden plik `przepisy/<id>.mjs` z `export default { ... }`. Nazwa
 | `etapy` | `[{ nazwa, kroki: [...] }]` |
 | `pomoc`, `wiedz`, `zmiany` | `[pytanie, odpowiedź]` na ratunek, `[tytuł, tekst]` na resztę, lista zmian względem oryginału |
 | `ostrzezenie` | bezpieczeństwo, zawsze widoczne w przepisie |
+| `rysunek` | nazwa z `strona/rysunki.js`, bez niej rysunek kategorii |
+| `ugotowane` | `true`, gdy ktoś już wypróbował przepis. Bez tego przepis ze źródłami ma dopisek, że nikt go jeszcze nie sprawdził |
 | `zrodla`, `plik` | przeczytane strony i plik `.md`, z którego przepis powstał |
 
 **Ile:** liczba jest mnożona przez wielkość. Tablica to dokładne ilości dla kolejnych wielkości, bez przeliczania (`null` = tego składnika tu nie ma). Tekst zostaje tekstem.
