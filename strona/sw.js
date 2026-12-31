@@ -1,5 +1,5 @@
 // Działanie bez sieci. Plik strona/sw.js robi narzedzia/buduj.mjs z narzedzia/sw.szablon.js, nie zmieniaj go ręcznie.
-const NAZWA = 'przepisy-01dc7fbe5c';
+const NAZWA = 'przepisy-e3d599b7a3';
 const PLIKI = ["./","app.js","czcionki/nunito-sans-latin-ext.woff2","czcionki/nunito-sans-latin.woff2","czcionki/young-serif-latin-ext.woff2","czcionki/young-serif-latin.woff2","format.js","ikony/ikona-180.png","ikony/ikona-192.png","ikony/ikona-512.png","logika.js","manifest.webmanifest","przepisy.js","rysunki.js","styl.css"];
 self.addEventListener('install', e => e.waitUntil(
   caches.open(NAZWA).then(c => c.addAll(PLIKI.map(p => new Request(p, { cache: 'reload' })))).then(() => self.skipWaiting())));
