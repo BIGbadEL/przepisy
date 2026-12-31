@@ -4,8 +4,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
 import { scale } from '../strona/format.js';
 export const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const KATEGORIE = ['Desery', 'Pizza', 'Chleb i bułki', 'Nabiał', 'Napoje'];
-export const DZIALY = ['Owoce i zioła', 'Nabiał i jajka', 'Półki'];
+export const KATEGORIE = ['Obiady', 'Desery', 'Pizza', 'Chleb i bułki', 'Nabiał', 'Napoje'];
+export const DZIALY = ['Owoce i zioła', 'Mięso i ryby', 'Nabiał i jajka', 'Półki'];
 
 // Wersja dla Marty: bez mięsa, ryby i owoce morza tak. Przepis albo pasuje od razu (marta: true), albo ma przełącznik (marta: 'wersja').
 const DLA = { id: 'dla', pytanie: 'Która wersja?', wybory: [['zwykla', 'Zwykła'], ['marta', 'Dla Marty']] };

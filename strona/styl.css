@@ -44,6 +44,7 @@ small{font-size:15px;color:var(--soft)}
 .rows button{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);width:100%}
 .rows svg{width:54px;height:54px;flex:none;background:var(--pale);border-radius:16px}
 .rows b{display:block;font-size:18px;line-height:1.25}
+.rows small{display:block;line-height:1.4}
 .rows span{flex:1}
 .rows .now{color:var(--hot);font-weight:700}
 
