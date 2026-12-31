@@ -21,6 +21,13 @@ const bun = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path 
 const bottle = x => `<g transform="translate(${x} 0)"><path d="M-20 60h40v58q32 18 32 62v92q0 12-12 12h-80q-12 0-12-12v-92q0-44 32-62z" fill="#a8561b"/><path d="M-40 184q0-34 26-50" stroke="#e9a45c" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M-52 186H52v58H-52z" fill="#fff0cc"/><path d="M-22 214q10-18 22 0t22 0" stroke="#b81d55" stroke-width="6" stroke-linecap="round" fill="none"/><rect x="-24" y="44" width="48" height="24" rx="8" fill="#fff"/><path d="M-26 74q-10-34 26-40 36 6 26 40" stroke="#7a5566" stroke-width="5" fill="none"/></g>`;
 
 const PICTURES = {
+  sos: shadow + `<path d="M414 176 524 142q18-4 22 10 2 14-14 20L418 212z" fill="#7a4527"/><path d="M420 182 526 150q12-3 16 4L420 192z" fill="#a8683c"/>
+<path d="M72 150h352v88q0 50-60 54-116 8-232 0-60-4-60-54z" fill="#b81d55"/><path d="M72 206q176 26 352 0v32q0 50-60 54-116 8-232 0-60-4-60-54z" fill="#971446"/><path d="M96 178v48q0 24 18 34" stroke="#e8709a" stroke-width="9" stroke-linecap="round" fill="none"/>
+<ellipse cx="248" cy="150" rx="184" ry="46" fill="#d94a7c"/><ellipse cx="248" cy="152" rx="168" ry="38" fill="#ead9b4"/><ellipse cx="248" cy="156" rx="162" ry="33" fill="#fff8e6"/>
+<path d="M124 158q34-22 82-14 40 8 76-4 44-12 84 8M156 172q46 10 88 2 46-8 92 2" stroke="#f0dfb8" stroke-width="7" stroke-linecap="round" fill="none"/>
+<g fill="#a8713a"><circle cx="170" cy="150" r="3"/><circle cx="196" cy="164" r="2.5"/><circle cx="262" cy="172" r="3"/><circle cx="228" cy="140" r="2.5"/><circle cx="352" cy="160" r="3"/><circle cx="142" cy="164" r="2.5"/></g>
+<g transform="translate(292 156) rotate(24)"><g fill="none" stroke="#8d99a6" stroke-width="5"><path d="M-6-62q-48 34-26 66M6-62q48 34 26 66M-3-62q-20 40-10 70M3-62q20 40 10 70"/></g><rect x="-9" y="-80" width="18" height="22" rx="5" fill="#8d99a6"/><rect x="-11" y="-150" width="22" height="76" rx="11" fill="#7a4527"/><rect x="-6" y="-144" width="6" height="58" rx="3" fill="#a8683c"/></g>
+<path d="M200 164q46 16 128 2-16 18-66 18-48 0-62-20z" fill="#fff8e6"/>`,
   makaron: `<ellipse cx="282" cy="298" rx="262" ry="28" fill="#e88a12"/><ellipse cx="280" cy="268" rx="252" ry="46" fill="#fff"/><ellipse cx="280" cy="258" rx="212" ry="32" fill="#f4e3e6"/>
 <path d="M84 246q2-62 74-92 58-34 128-32 84 0 138 40 54 36 52 84-30 30-196 32-164-2-196-32z" fill="#eebb55"/>
 <g fill="none" stroke-width="15" stroke-linecap="round"><path d="M96 214q40-74 128-70M112 236q70-96 190-88M140 250q90-104 226-84M184 258q96-96 232-52M236 262q90-80 216-26M300 262q70-52 160-6" stroke="#e0a23c"/><path d="M100 232q28-70 104-88M122 246q60-92 164-98M162 256q84-104 222-82M212 262q92-92 222-42M268 264q82-66 190-18" stroke="#f6cf73"/></g>
@@ -56,12 +63,13 @@ const PICTURES = {
 <path d="M340 126h112l-12 150q-2 10-12 10h-64q-10 0-12-10z" fill="#fff" opacity=".75"/><path d="M350 156h92l-10 116q-1 6-8 6h-56q-7 0-8-6z" fill="#ffbe4a"/><path d="M336 134q0-26 28-24 8-20 34-14 22-10 34 10 30 0 24 28 2 24-22 22-10 14-26 4-14 12-30 0-40 6-42-26z" fill="#fffaf0"/><g fill="#fff3cf"><circle cx="376" cy="206" r="5"/><circle cx="400" cy="232" r="6"/><circle cx="416" cy="196" r="4"/><circle cx="384" cy="254" r="4"/></g>
 <path d="M448 270q-6-26 20-28 0-22 20-20 16 4 10 22 34-4 34 18-2 20-34 20-46 2-50-12z" fill="#d9a35c"/><path d="M468 250q10 6 8 18M498 248q-4 10 4 20" stroke="#a8713a" stroke-width="4" stroke-linecap="round" fill="none"/>`
 };
-const BY_CATEGORY = { 'Obiady': 'makaron', 'Desery': 'deser', 'Pizza': 'pizza', 'Chleb i bułki': 'bochenek', 'Nabiał': 'mozzarella', 'Napoje': 'piwo' };
+const BY_CATEGORY = { 'Obiady': 'makaron', 'Desery': 'deser', 'Pizza': 'pizza', 'Chleb i bułki': 'bochenek', 'Nabiał': 'mozzarella', 'Sosy': 'sos', 'Napoje': 'piwo' };
 export const pictureName = r => r.rysunek || BY_CATEGORY[r.kategoria];
 export const hasPicture = r => !!PICTURES[pictureName(r)];
 export const picture = (r, attrs = '') => `<svg viewBox="0 0 560 330" aria-hidden="true" ${attrs}>${PICTURES[pictureName(r)]}</svg>`;
 
 const ICONS = {
+  'Sosy': '<path d="M38 28l13-5q3 0 2 4l-14 7z" fill="#7a4527"/><path d="M6 24h34v12q0 8-8 8H14q-8 0-8-8z" fill="#b81d55"/><ellipse cx="23" cy="24" rx="17" ry="6" fill="#d94a7c"/><ellipse cx="23" cy="24.5" rx="14" ry="4" fill="#fff8e6"/><path d="M27 23 34 7" stroke="#7a4527" stroke-width="4" stroke-linecap="round"/><path d="M23 24q0-6 6-8 4 4 1 9" stroke="#8d99a6" stroke-width="2" fill="none"/>',
   'Obiady': '<ellipse cx="27" cy="38" rx="22" ry="8" fill="#fff"/><ellipse cx="27" cy="36" rx="18" ry="5" fill="#f4e3e6"/><path d="M10 35q2-15 17-15t17 15q-17 8-34 0z" fill="#eebb55"/><path d="M14 34q4-10 14-11M20 37q4-10 14-12M29 38q3-8 11-9" stroke="#c98a2a" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M16 23q2-10 12-9 10-1 10 9-5 5-11 2-6 3-11-2z" fill="#b8452a"/><path d="M27 14q3-8 11-7-1 8-11 7z" fill="#2f7d4a"/>',
   'Desery': '<path d="M9 20h36v24H9z" fill="#e0a05a"/><path d="M9 14h36v8H9z" fill="#ff9d1f"/><path d="M9 25h36v7H9zM9 37h36v4H9z" fill="#fff8ea"/><circle cx="27" cy="12" r="5" fill="#b81d55"/>',
   'Pizza': '<circle cx="27" cy="27" r="19" fill="#d98a3a"/><circle cx="27" cy="27" r="15" fill="#d2432b"/><g fill="#fff3dc"><circle cx="21" cy="22" r="4"/><circle cx="33" cy="24" r="5"/><circle cx="25" cy="34" r="4"/></g><path d="M29 15q6 1 5 6-6 0-5-6zM16 30q5-1 6 4-6 1-6-4z" fill="#2f7d4a"/>',
