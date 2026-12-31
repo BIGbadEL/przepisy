@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { load, choices } from './przepisy.mjs';
 import { scale } from '../strona/format.js';
@@ -56,4 +57,15 @@ test('mieszanka mąk jest też w kroku, w którym się ją waży', () => {
 });
 test('strona jest zbudowana z aktualnych przepisów', () => {
   execFileSync(process.execPath, [fileURLToPath(new URL('./buduj.mjs', import.meta.url)), '--sprawdz']);
+});
+test('strona nie łączy się z obcymi serwerami, a czcionki działają bez sieci', () => {
+  const read = f => readFileSync(new URL('../strona/' + f, import.meta.url), 'utf8');
+  for (const f of ['index.html', 'styl.css', 'app.js', 'logika.js', 'format.js', 'rysunki.js', 'sw.js', 'manifest.webmanifest'])
+    assert.doesNotMatch(read(f), /https?:\/\//, f);
+  const fonts = [...read('styl.css').matchAll(/url\((czcionki\/[^)]+)\)/g)].map(m => m[1]);
+  assert.equal(fonts.length, 4);
+  for (const f of fonts) {
+    assert.equal(readFileSync(new URL('../strona/' + f, import.meta.url)).toString('latin1', 0, 4), 'wOF2', f);
+    assert.ok(read('sw.js').includes(JSON.stringify(f)), f + ' nie jest zapamiętywana');
+  }
 });

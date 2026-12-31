@@ -232,13 +232,7 @@ addEventListener('hashchange', route);
 // ---- start ----
 history.scrollRestoration = 'manual';
 route();
-if (location.protocol.startsWith('http')) {
-  const f = document.createElement('link');
-  f.rel = 'stylesheet'; f.crossOrigin = 'anonymous';
-  f.href = 'https://fonts.googleapis.com/css2?family=Young+Serif&family=Nunito+Sans:wght@400;600;700;800&display=swap';
-  f.onload = measure;
-  document.head.append(f);
-}
+document.fonts?.addEventListener('loadingdone', measure);
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   const known = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.register('sw.js').then(reg => {

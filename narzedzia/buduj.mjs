@@ -7,7 +7,7 @@ import { load, check, ROOT, KATEGORIE, DZIALY } from './przepisy.mjs';
 import { hasPicture } from '../strona/rysunki.js';
 const site = path.join(ROOT, 'strona'), dry = process.argv.includes('--sprawdz');
 // Końce linii nie mogą zmieniać wersji (Git na Windows je podmienia).
-const bytes = f => { const b = readFileSync(path.join(site, f)); return f.endsWith('.png') ? b : Buffer.from(b.toString('utf8').replaceAll('\r\n', '\n')); };
+const bytes = f => { const b = readFileSync(path.join(site, f)); return /\.(png|woff2)$/.test(f) ? b : Buffer.from(b.toString('utf8').replaceAll('\r\n', '\n')); };
 let stale = 0;
 const write = (f, text) => {
   const p = path.join(site, f);
