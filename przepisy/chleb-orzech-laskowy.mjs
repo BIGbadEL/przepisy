@@ -1,5 +1,5 @@
 export default {
-  nazwa: 'Chleb z orzechami laskowymi', kategoria: 'Chleb i bułki', opis: 'na zakwasie, dwa dni', plik: 'chleb/chleb_orzech_laskowy.md',
+  nazwa: 'Chleb z orzechami laskowymi', kategoria: 'Chleb i bułki', opis: 'na zakwasie, dwa dni', plik: 'chleb/chleb_orzech_laskowy.md', marta: true,
   fakty: ['dwa dni', 'na zakwasie', 'studź min. 2 h'],
   wstep: 'Orzechów jest dużo (30%), więc ciasto musi być mocne, **zanim** je dodasz.',
   pytanie: 'Ile chleba?', warianty: ['1 średni', '3 średnie (moje)', '3 małe'], baza: 'maka', start: 0,

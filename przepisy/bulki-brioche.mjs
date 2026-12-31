@@ -1,5 +1,5 @@
 export default {
-  nazwa: 'Bułki brioche do burgerów', kategoria: 'Chleb i bułki', opis: 'na zakwasie, dwa dni', plik: 'chleb/bulki_brioche_do_burgerow.md',
+  nazwa: 'Bułki brioche do burgerów', kategoria: 'Chleb i bułki', opis: 'na zakwasie, dwa dni', plik: 'chleb/bulki_brioche_do_burgerow.md', marta: true,
   rysunek: 'bulki',
   fakty: ['dwa dni', 'na zakwasie', 'ok. 97 g ciasta na bułkę'],
   wstep: 'Zakwasu jest niedużo (17%), a masła sporo, więc fermentacja trwa długo.',

@@ -1,5 +1,5 @@
 export default {
-  nazwa: 'Pizza 5-dniowa', kategoria: 'Pizza', opis: '6 pizz, zimna fermentacja', plik: 'pizza/pizza_5_dni.md',
+  nazwa: 'Pizza 5-dniowa', kategoria: 'Pizza', opis: '6 pizz, zimna fermentacja', plik: 'pizza/pizza_5_dni.md', marta: true,
   fakty: ['pizze ok. 30 cm', 'kulki po ok. 235 g', 'nawodnienie ok. 65%'],
   wstep: 'Ciasto dojrzewa 3–5 dni w lodówce. Da się też zrobić na ten sam dzień.',
   pytanie: 'Ile pizz?', warianty: ['3', '6', '9', '12'], mnoznik: [.5, 1, 1.5, 2], start: 1,

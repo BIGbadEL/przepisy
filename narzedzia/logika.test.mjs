@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { load, choices } from './przepisy.mjs';
+import { load, choices, check, prepare } from './przepisy.mjs';
 import { scale } from '../strona/format.js';
 import { md, plain, duration, timeLeft, flat, stepIndex, END, sum, addToShop, mergeShop } from '../strona/logika.js';
 const sp = s => s.replaceAll(String.fromCharCode(160), ' ');
@@ -68,4 +68,16 @@ test('strona nie łączy się z obcymi serwerami, a czcionki działają bez siec
     assert.equal(readFileSync(new URL('../strona/' + f, import.meta.url)).toString('latin1', 0, 4), 'wOF2', f);
     assert.ok(read('sw.js').includes(JSON.stringify(f)), f + ' nie jest zapamiętywana');
   }
+});
+test('wersja dla Marty: przełącznik zmienia składniki, kroki i zakupy', () => {
+  const raw = { id: 'proba', nazwa: 'Makaron', kategoria: 'Pizza', opis: 'x', plik: 'x', wstep: 'x', pytanie: 'Ile?', warianty: ['1', '2'], mnoznik: [1, 2], marta: 'wersja',
+    skladniki: [{ grupa: 'Sos', lista: [['makaron', 'makaron', 100], ['boczek', 'boczek', 50, 'g', { gdy: { dla: 'zwykla' } }], ['krewetki', 'krewetki', 80, 'g', { gdy: { dla: 'marta' } }]] }],
+    etapy: [{ nazwa: 'Sos', kroki: [{ tekst: 'Usmaż boczek.', daj: ['boczek'], gdy: { dla: 'zwykla' } }, { tekst: 'Usmaż krewetki.', daj: ['krewetki'], gdy: { dla: 'marta' } }, { tekst: 'Wymieszaj.', daj: ['makaron'] }] }], pomoc: [] };
+  const r = prepare(raw), all = o => JSON.stringify((s => [s.groups, s.steps, s.shop()])(scale(r, { w: 1, o })));
+  check(r);
+  assert.match(all({}), /boczek.*100/); assert.doesNotMatch(all({}), /krewetki/);
+  assert.match(all({ dla: 'marta' }), /krewetki.*160/); assert.doesNotMatch(all({ dla: 'marta' }), /boczek/);
+  assert.throws(() => check({ ...raw, marta: undefined }), /brakuje pola marta/);
+  assert.throws(() => check({ ...raw, marta: true, skladniki: [{ grupa: 'Sos', lista: [['makaron', 'makaron', 100], ['boczek', 'boczek', 50], ['krewetki', 'krewetki', 80]] }], etapy: [] }), /w wersji dla Marty jest „boczek”/);
+  assert.throws(() => check(prepare({ ...raw, skladniki: [{ grupa: 'Sos', lista: [['makaron', 'makaron', 100]] }], etapy: [] })), /nie ma żadnego własnego składnika/);
 });

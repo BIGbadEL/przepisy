@@ -1,5 +1,5 @@
 export default {
-  nazwa: 'Chleb orkiszowy z płatkami owsianymi', kategoria: 'Chleb i bułki', opis: 'na zakwasie, dwa dni', plik: 'chleb/chleb_orkisz_owies.md',
+  nazwa: 'Chleb orkiszowy z płatkami owsianymi', kategoria: 'Chleb i bułki', opis: 'na zakwasie, dwa dni', plik: 'chleb/chleb_orkisz_owies.md', marta: true,
   fakty: ['dwa dni', 'na zakwasie', 'krój po min. 3 h'],
   wstep: 'To ciasto z mąk o słabym glutenie: wyrabiaj krótko i nie przefermentuj.',
   pytanie: 'Ile chleba?', warianty: ['1 średni', '2 średnie'], baza: 'maka', start: 0,

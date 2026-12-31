@@ -1,5 +1,5 @@
 export default {
-  nazwa: 'Tiramisu mango', kategoria: 'Desery', opis: '10–12 porcji, na noc do lodówki', plik: 'desery/tiramisu_mango.md',
+  nazwa: 'Tiramisu mango', kategoria: 'Desery', opis: '10–12 porcji, na noc do lodówki', plik: 'desery/tiramisu_mango.md', marta: true,
   rysunek: 'mango',
   fakty: ['45 min pracy', '2 h studzenia mango', 'min. 6 h w lodówce'],
   wstep: 'Bez surowych jajek i bez kawy. Dzień wcześniej zrób wszystko do lodówki na noc, w dniu podania tylko wierzch i dekorację.',

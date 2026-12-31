@@ -1,5 +1,5 @@
 export default {
-  nazwa: 'Mozzarella', kategoria: 'Nabiał', opis: 'ok. 1 godziny', plik: 'nabial/mozzarella.md',
+  nazwa: 'Mozzarella', kategoria: 'Nabiał', opis: 'ok. 1 godziny', plik: 'nabial/mozzarella.md', marta: true,
   fakty: ['45–60 min', 'potrzebny termometr', 'mleko nie UHT'],
   wstep: 'Mleko decyduje o wszystkim: pełne, pasteryzowane w niskiej temperaturze. **UHT się nie nadaje**, skrzep się nie zwiąże.',
   pytanie: 'Ile mleka?', warianty: ['3,7 l', '2 l'], baza: 'mleko', start: 1,

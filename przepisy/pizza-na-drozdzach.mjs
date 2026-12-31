@@ -1,5 +1,5 @@
 export default {
-  nazwa: 'Pizza na drożdżach', kategoria: 'Pizza', opis: 'także wersja z zakwasem', plik: 'pizza/pizza_na_drozdzach.md',
+  nazwa: 'Pizza na drożdżach', kategoria: 'Pizza', opis: 'także wersja z zakwasem', plik: 'pizza/pizza_na_drozdzach.md', marta: true,
   fakty: ['6 pizz po 30 cm z dużej porcji', 'nawodnienie ok. 71%'],
   wstep: 'Na dziś w kilka godzin albo smaczniej, po 1–3 dniach w lodówce.',
   pytanie: 'Ile ciasta?', warianty: ['×1', '×4', '×4 z zakwasem'], mnoznik: [1, 4, 4], start: 1,

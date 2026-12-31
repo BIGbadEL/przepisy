@@ -1,5 +1,5 @@
 export default {
-  nazwa: 'Chleb dyniowy', kategoria: 'Chleb i bułki', opis: 'na zakwasie, dwa dni', plik: 'chleb/chleb_dyniowy.md',
+  nazwa: 'Chleb dyniowy', kategoria: 'Chleb i bułki', opis: 'na zakwasie, dwa dni', plik: 'chleb/chleb_dyniowy.md', marta: true,
   fakty: ['dwa dni', 'na zakwasie', 'studź min. 3 h'],
   wstep: '**Nie wlewaj od razu całej wody.** Purée z dyni to w ok. 90% woda i za każdym razem jest inne. Domowe odsącz na sitku.',
   pytanie: 'Ile chleba?', warianty: ['2 bochenki', '3 bochenki'], baza: 'maka', start: 0,

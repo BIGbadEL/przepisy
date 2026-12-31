@@ -16,7 +16,7 @@ try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch {
 S.timers = S.timers.filter(t => BY_ID[t.id]);
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* brak miejsca lub tryb prywatny */ } };
 const mem = id => S.p[id] ||= { o: {}, tick: {}, nr: 0 };
-const progress = id => { const list = flat(scale(BY_ID[id], S.p[id]).steps), i = stepIndex(list, S.p[id]?.nr || 0); return { list, i, going: i > 0 && i < list.length }; };
+const progress = id => { const list = flat(scale(BY_ID[id], S.p[id]).steps), i = stepIndex(list, S.p[id]?.nr || 0); return { list, i, going: i > 0 && i < list.length, dla: BY_ID[id].marta === 'wersja' && S.p[id]?.o.dla === 'marta' }; };
 
 // ---- adresy: #tiramisu-mango, #tiramisu-mango/gotuj, #zakupy ----
 let view = { name: 'lista' }, cat = 'Wszystkie', query = '';
@@ -60,10 +60,12 @@ const rows = () => {
     const found = PRZEPISY.filter(r => r.kategoria === c && words.every(w => haystack[r.id].includes(w)));
     return found.length ? `<section class="group"><h2>${c}</h2><div class="rows">${found.map(r => {
       const p = progress(r.id);
-      return `<button data-go="${r.id}">${icon(c)}<span><b>${esc(r.nazwa)}</b>${p.going ? `<small class="now">w trakcie, krok ${p.i + 1} z ${p.list.length}</small>` : `<small>${esc(r.opis)}</small>`}</span></button>`;
+      return `<button data-go="${r.id}">${icon(c)}<span><b>${esc(r.nazwa)}</b>${p.going ? `<small class="now">w trakcie, krok ${p.i + 1} z ${p.list.length}</small>` : `<small>${esc(r.opis)}</small>`}${r.marta === true ? '' : '<small>jest wersja dla Marty</small>'}</span>${approve(r, 'Marta')}</button>`;
     }).join('')}</div></section>` : '';
   }).join('') || '<p class="group">Nie ma takiego przepisu. Spróbuj krótszego słowa.</p>';
 };
+
+const approve = (r, text) => r.marta === true ? `<em class="marta"><i></i>${text}</em>` : '';
 
 const V = {
   lista: () => `<main><div class="hero"><div class="wrap"><h1>Co dziś gotujemy?</h1>${BY_ID[FEATURED] ? `<button class="feature" data-go="${FEATURED}">${picture(BY_ID[FEATURED])}<b>${esc(BY_ID[FEATURED].nazwa)}</b></button>` : ''}</div></div>
@@ -76,11 +78,12 @@ const V = {
     const extra = [...r.wiedz || []].map(([t, x]) => details([s.fill(t), s.fill(x)])).join('')
       + (r.zmiany?.length ? `<details data-d="zmiany"><summary>Co zmieniliśmy względem oryginału</summary><ul>${r.zmiany.map(z => `<li>${md(z)}</li>`).join('')}</ul></details>` : '')
       + (r.zrodla?.length ? `<details data-d="zrodla"><summary>Źródła</summary><ul>${r.zrodla.map(z => `<li><a href="${esc(z)}" target="_blank" rel="noreferrer">${esc(new URL(z).hostname.replace(/^www\./, ''))}</a></li>`).join('')}</ul></details>` : '');
+    const opt = o => `<fieldset data-opt="${o.id}"><legend>${esc(o.pytanie)}</legend>${seg('o', o.wybory, s.opt[o.id])}</fieldset>`;
     return `<main><div class="hero"><div class="wrap sub"><button class="back" data-go="">‹ Przepisy</button><h1>${esc(r.nazwa)}</h1>
-<div class="facts">${r.fakty.map(f => `<span>${md(f)}</span>`).join('')}</div><p>${md(s.fill(r.wstep))}</p>${picture(r)}</div></div>
+<div class="facts">${r.fakty.map(f => `<span>${md(f)}</span>`).join('')}</div><p>${md(s.fill(r.wstep))}</p>${approve(r, 'Marta approve')}${picture(r)}</div></div>
 ${r.ostrzezenie ? `<div class="alarm" role="note"><div class="wrap"><h2>Zanim zaczniesz: bezpieczeństwo</h2><p>${md(r.ostrzezenie)}</p></div></div>` : ''}
-<div class="panel"><div class="wrap"><fieldset><legend>${esc(r.pytanie)}</legend>${seg('w', r.warianty.map((x, i) => [i, x]), s.w)}</fieldset>
-${(r.opcje || []).map(o => `<fieldset data-opt="${o.id}"><legend>${esc(o.pytanie)}</legend>${seg('o', o.wybory, s.opt[o.id])}</fieldset>`).join('')}</div></div>
+<div class="panel"><div class="wrap">${(r.opcje || []).filter(o => o.id === 'dla').map(opt).join('')}<fieldset><legend>${esc(r.pytanie)}</legend>${seg('w', r.warianty.map((x, i) => [i, x]), s.w)}</fieldset>
+${(r.opcje || []).filter(o => o.id !== 'dla').map(opt).join('')}</div></div>
 <div class="wrap two"><section class="ing"><h2>Składniki</h2>
 ${s.groups.map(g => `<h3>${esc(g.grupa)}</h3><ul>${g.lista.map(x => `<li><button data-tick="${x.id}" ${press(m.tick[x.id])}><i></i><span>${md(x.nazwa)}${x.mieszanka ? `<small>${mix(x.mieszanka)}</small>` : ''}${x.proc && x.proc !== 100 ? `<small>${String(x.proc).replace('.', ',')}% mąki</small>` : ''}</span><em>${md(x.ile)}</em></button></li>`).join('')}</ul>`).join('')}
 <button class="big quiet" data-shop>Dodaj do zakupów</button>${p.i > 0 || Object.values(m.tick).some(Boolean) ? '<button class="plain" data-reset>Zacznij od początku</button>' : ''}</section>
@@ -92,14 +95,14 @@ ${r.zrodla?.length && !r.ugotowane ? '<p class="note">Sposób wykonania powstał
   },
 
   gotuj: () => {
-    const r = BY_ID[view.id], { list, i } = progress(r.id), k = list[i];
+    const r = BY_ID[view.id], { list, i, dla } = progress(r.id), k = list[i];
     const back = `<button class="back" data-go="${r.id}">‹ Przepis</button>`;
     if (!k) {
       const keep = (r.wiedz || []).find(x => x[0] === 'Przechowywanie');
       return `<div class="cook"><header><div class="wrap top">${back}</div></header><section><div class="wrap end"><h1>Gotowe. Smacznego!</h1>${picture(r)}${keep ? `<p><strong>Przechowywanie:</strong> ${md(keep[1])}</p>` : ''}</div></section>${clocks()}<div class="nav wrap"><button class="big quiet" data-step="-1">Wstecz</button><button class="big hot" data-end>Zakończ</button></div></div>`;
     }
     const t = k.minutnik, on = S.timers.some(x => x.id === r.id && x.nr === k.nr);
-    return `<div class="cook"><header><div class="wrap top">${back}<b>${esc(k.etap)}, ${k.j + 1} z ${k.of}</b></div><div class="wrap"><div class="prog" role="progressbar" aria-label="Postęp" aria-valuemin="1" aria-valuemax="${list.length}" aria-valuenow="${i + 1}">${list.map((_, n) => `<i class="${n <= i ? 'on' : ''}"></i>`).join('')}</div></div></header>
+    return `<div class="cook"><header><div class="wrap top">${back}<b>${esc(k.etap)}, ${k.j + 1} z ${k.of}${dla ? '<small>wersja dla Marty</small>' : ''}</b></div><div class="wrap"><div class="prog" role="progressbar" aria-label="Postęp" aria-valuemin="1" aria-valuemax="${list.length}" aria-valuenow="${i + 1}">${list.map((_, n) => `<i class="${n <= i ? 'on' : ''}"></i>`).join('')}</div></div></header>
 <section><div class="wrap">${k.daj.length ? `<ul class="need">${k.daj.map(d => `<li><div><span>${md(d.nazwa)}</span><b>${md(d.ile)}</b></div>${d.mieszanka ? `<small>${mix(d.mieszanka)}</small>` : ''}</li>`).join('')}</ul>` : ''}
 <p class="say">${md(k.tekst)}</p>${k.uwaga ? `<p class="warn">${md(k.uwaga)}</p>` : ''}
 ${t ? `<div class="time"><button class="big quiet" data-timer>${on ? 'Nastaw od nowa: ' : 'Nastaw minutnik: '}${duration(t.min)}</button>${t.min >= 30 ? '<small>Przy długim czekaniu nastaw też budzik w telefonie. Zablokowany telefon może uciszyć aplikację.</small>' : ''}</div>` : ''}

@@ -1,5 +1,5 @@
 export default {
-  nazwa: 'Pumpernikiel', kategoria: 'Chleb i bułki', opis: 'na zakwasie, krój po 1–2 dniach', plik: 'chleb/pumpernikiel.md',
+  nazwa: 'Pumpernikiel', kategoria: 'Chleb i bułki', opis: 'na zakwasie, krój po 1–2 dniach', plik: 'chleb/pumpernikiel.md', marta: true,
   rysunek: 'razowy',
   fakty: ['dwa dni pracy', '24–48 h odpoczynku', 'na zakwasie'],
   wstep: 'Po upieczeniu musi odczekać 24–48 godzin. Wcześniej będzie się kleił.',

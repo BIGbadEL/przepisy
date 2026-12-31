@@ -1,5 +1,5 @@
 export default {
-  nazwa: 'Piwo imbirowe', kategoria: 'Napoje', opis: 'zaczyn 6–8 dni wcześniej', plik: 'napoje/piwo_imbirowe.md',
+  nazwa: 'Piwo imbirowe', kategoria: 'Napoje', opis: 'zaczyn 6–8 dni wcześniej', plik: 'napoje/piwo_imbirowe.md', marta: true,
   fakty: ['zaczyn 6–8 dni', 'fermentacja 1–3 dni', 'butelki 2–10 dni'],
   wstep: 'Napój zawiera trochę alkoholu. Im dłużej fermentuje, tym więcej.',
   ostrzezenie: 'W przepisie jest ok. 70 g cukru na litr. Gdyby przefermentował w zamkniętej butelce, ciśnienie rozsadzi każde szkło. Używaj PET albo butelek ciśnieniowych z pałąkiem, nigdy zwykłych szklanych ani słoików. Nie zostawiaj ich w cieple bez kontroli.',

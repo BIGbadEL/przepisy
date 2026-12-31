@@ -44,7 +44,15 @@ small{font-size:15px;color:var(--soft)}
 .rows button{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);width:100%}
 .rows svg{width:54px;height:54px;flex:none;background:var(--pale);border-radius:16px}
 .rows b{display:block;font-size:18px;line-height:1.25}
+.rows span{flex:1}
 .rows .now{color:var(--hot);font-weight:700}
+
+/* okienko z fajeczka: przepis pasuje Marcie */
+.marta{display:inline-flex;align-items:center;gap:10px;font-style:normal;font-weight:800}
+.marta i{width:26px;height:26px;border-radius:9px;border:2.5px solid;display:grid;place-items:center;flex:none}
+.marta i::after{content:"";width:12px;height:6px;border:solid;border-width:0 0 3px 3px;transform:translateY(-2px) rotate(-45deg)}
+.hero .marta{margin-top:12px}
+.rows .marta{flex:none;flex-direction:column;gap:3px;font-size:13px;line-height:1.1;color:var(--hot)}
 
 .back{font-weight:800;padding:0 12px 0 0;color:inherit}
 .facts{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:12px;font-weight:700}
@@ -98,7 +106,7 @@ details a{display:inline-block;padding:10px 0;overflow-wrap:anywhere}
 .cook{height:100vh;height:100dvh;display:flex;flex-direction:column;background:var(--bg)}
 .cook header{background:var(--mango);color:var(--deep);padding:calc(4px + env(safe-area-inset-top,0px)) 0 14px;flex:none}
 .cook header .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.cook header b{font-weight:800;text-align:right;line-height:1.2}
+.cook header b{font-weight:800;text-align:right;line-height:1.2}.cook header small{display:block;color:inherit}
 .prog{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;margin-top:4px}
 .prog i{height:7px;border-radius:4px;background:#3b152633}.prog .on{background:var(--deep)}
 .cook section{flex:1;overflow-y:auto;padding-block:22px 28px;overscroll-behavior:contain;

@@ -1,5 +1,5 @@
 export default {
-  nazwa: 'Chleb z migdałami i czarną porzeczką', kategoria: 'Chleb i bułki', opis: 'na zakwasie, dwa dni', plik: 'chleb/chleb_migdal_czarna_porzeczka.md',
+  nazwa: 'Chleb z migdałami i czarną porzeczką', kategoria: 'Chleb i bułki', opis: 'na zakwasie, dwa dni', plik: 'chleb/chleb_migdal_czarna_porzeczka.md', marta: true,
   fakty: ['dwa dni', 'na zakwasie', 'studź min. 2 h'],
   wstep: 'Migdały i porzeczka wchodzą dopiero podczas składania.',
   pytanie: 'Ile chleba?', warianty: ['1 średni', '3 średnie', '3 małe'], baza: 'maka', start: 0,

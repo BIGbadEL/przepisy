@@ -1,5 +1,5 @@
 export default {
-  nazwa: 'Chleb z orzechami włoskimi i żurawiną', kategoria: 'Chleb i bułki', opis: 'na zakwasie, dwa dni', plik: 'chleb/chleb_orzech_wloski_zurawina.md',
+  nazwa: 'Chleb z orzechami włoskimi i żurawiną', kategoria: 'Chleb i bułki', opis: 'na zakwasie, dwa dni', plik: 'chleb/chleb_orzech_wloski_zurawina.md', marta: true,
   fakty: ['dwa dni', 'na zakwasie', 'studź min. 2 h'],
   wstep: 'Orzechy i żurawina wchodzą dopiero przy pierwszym składaniu.',
   pytanie: 'Ile chleba?', warianty: ['1 średni', '3 średnie', '3 małe'], baza: 'maka', start: 0,

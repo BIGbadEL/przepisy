@@ -13,6 +13,7 @@ Jeden przepis = jeden plik `przepisy/<id>.mjs` z `export default { ... }`. Nazwa
 | `etapy` | `[{ nazwa, kroki: [...] }]` |
 | `pomoc`, `wiedz`, `zmiany` | `[pytanie, odpowiedź]` na ratunek, `[tytuł, tekst]` na resztę, lista zmian względem oryginału |
 | `ostrzezenie` | bezpieczeństwo, zawsze widoczne w przepisie |
+| `marta` | **obowiązkowe.** `true`: przepis pasuje Marcie od razu (bez mięsa, smalcu i żelatyny; ryby, owoce morza i sery mogą być) i ma okienko „Marta approve”. `'wersja'`: przepis ma przełącznik „Zwykła / Dla Marty”, a składniki i kroki tylko dla jednej z nich mają `gdy: { dla: 'zwykla' }` albo `gdy: { dla: 'marta' }` |
 | `rysunek` | nazwa z `strona/rysunki.js`, bez niej rysunek kategorii |
 | `ugotowane` | `true`, gdy ktoś już wypróbował przepis. Bez tego przepis ze źródłami ma dopisek, że nikt go jeszcze nie sprawdził |
 | `zrodla`, `plik` | przeczytane strony i plik `.md`, z którego przepis powstał |
