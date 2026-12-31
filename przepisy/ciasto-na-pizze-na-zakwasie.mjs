@@ -1,5 +1,5 @@
 export default {
-  nazwa: 'Ciasto na pizzę na zakwasie', kategoria: 'Pizza', opis: 'bez drożdży i bez wyrabiania', plik: 'pizza/ciasto_na_pizze_na_zakwasie.md', marta: true,
+  nazwa: 'Pizza neapolitana Grzegorza', kategoria: 'Pizza', opis: 'ciasto na zakwasie, bez wyrabiania', plik: 'pizza/ciasto_na_pizze_na_zakwasie.md', marta: true,
   rysunek: 'kulki',
   fakty: ['kulki po ok. 325 g', 'nawodnienie ok. 72%', 'ok. 1,5 dnia, pracy mało'],
   wstep: 'Wszystko zimne, zakwas prosto z lodówki, zero wyrabiania. Ciasto prowadzisz na oko, a nie na zegarek.',
